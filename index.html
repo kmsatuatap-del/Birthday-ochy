@@ -1,0 +1,157 @@
+index.html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ochy 🎀</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#000,#ff4f9a);
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  overflow:hidden;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:url("https://i.pinimg.com/736x/da/0f/77/da0f77a8e34e4f3cbfef6f2b5f7b79a4.jpg");
+  background-size:cover;
+  background-position:center;
+  opacity:.35;
+}
+
+.card{
+  position:relative;
+  z-index:2;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(6px);
+  padding:25px;
+  border-radius:22px;
+  width:90%;
+  max-width:360px;
+  text-align:center;
+  animation:fade 1.8s;
+  box-shadow:0 0 30px rgba(255,79,154,.6);
+}
+
+img{
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid #ff4f9a;
+  margin-bottom:12px;
+}
+
+h1{
+  font-size:24px;
+}
+
+p{
+  font-size:14.5px;
+  line-height:1.6;
+}
+
+button{
+  margin-top:12px;
+  padding:12px 24px;
+  border:none;
+  border-radius:25px;
+  background:#ff4f9a;
+  color:white;
+  font-size:14px;
+}
+
+.signature{
+  margin-top:18px;
+  font-size:13px;
+  opacity:.85;
+}
+
+.float{
+  position:absolute;
+  font-size:26px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(.85)}
+  to{opacity:1;transform:scale(1)}
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-15vh);opacity:0}
+}
+
+/* KHUSUS HP */
+@media (max-width:480px){
+  h1{font-size:22px;}
+  p{font-size:14px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LAGU HAPPY BIRTHDAY -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9f77e03d44.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay"></div>
+
+<div class="card">
+
+  <!-- FOTO OCHY -->
+  <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgo" alt="Ochy">
+
+  <h1>🎂 Happy Birthday Ochy 🎀</h1>
+
+  <p>
+    Hari ini dunia sedikit lebih cantik  
+    karena kamu lahir 💖  
+    Tetap jadi Ochy yang kuat,  
+    manis, dan penuh senyum ya 🖤🎀
+  </p>
+
+  <button onclick="surprise()">Buka Kado 🎁</button>
+  <p id="msg"></p>
+
+  <!-- TANDA TANGAN KAMU -->
+  <div class="signature">
+    — Dari aku yang selalu sayang kamu 🤍
+  </div>
+
+</div>
+
+<script>
+function surprise(){
+  document.getElementById("msg").innerHTML =
+  "Semoga semua mimpi kamu pelan-pelan jadi nyata 🎁🎈🖤";
+}
+
+/* BALON + KADO */
+function floating(){
+  const el=document.createElement("div");
+  el.className="float";
+  const icons=["🎈","🎁","🖤","🎀"];
+  el.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.animationDuration=4+Math.random()*3+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6000);
+}
+setInterval(floating,350);
+</script>
+
+</body>
+</html>
